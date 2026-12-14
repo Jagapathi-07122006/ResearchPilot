@@ -206,3 +206,37 @@ All processing is local and uses the supplied input.
 Users should inspect the original source material before relying on extracted statements. ResearchPilot is intended to assist with organizing research work, not replace academic reading, critical evaluation, or expert judgment.
 
 No candidate statement should be presented as a verified research finding solely because it was returned by this agent.
+
+## Decision Logic
+
+ResearchPilot follows a deterministic sequence of decisions when processing a research request.
+
+1. **Input acceptance:** The system checks whether the input is an object containing a non-empty research question and a non-empty list of source records. Invalid input is rejected.
+
+2. **Source validation:** Each source must contain a non-empty source ID, title, and text. Duplicate source IDs are rejected. Optional year and tags fields are checked for their expected types.
+
+3. **Question decomposition:** After validation, the system generates three candidate subquestions using fixed templates covering key concepts, methods and evidence, and findings and limitations.
+
+4. **Search-term selection:** The research question is converted into lowercase searchable tokens. Common stopwords are excluded using the STOPWORDS set.
+
+5. **Sentence matching:** Each source text is split into sentences. The system tokenizes each sentence and compares its terms with the research-question terms.
+
+6. **Candidate selection:** A sentence is retained only when its number of shared terms meets or exceeds the configured min_overlap threshold. The default threshold is one.
+
+7. **Traceability decision:** Every retained sentence is associated with its original source ID and title. The system does not create source references that were not supplied by the user.
+
+8. **Coverage decision:** The system identifies which supplied sources produced at least one candidate evidence sentence and which sources produced none.
+
+9. **Output construction:** The validated question, generated subquestions, source coverage information, and candidate evidence are assembled into a structured JSON research plan.
+
+10. **Human review:** Extracted sentences remain labelled as candidates. They are not treated as verified findings because lexical overlap alone cannot establish semantic relevance or factual correctness.
+
+### Decision Rules and Limitations
+
+- Invalid input causes the pipeline to stop with a validation error.
+- Duplicate source identifiers are not accepted.
+- An empty or non-searchable research question is rejected.
+- The minimum overlap threshold must be a positive integer.
+- A source without matching sentences is reported as having no candidate evidence.
+- No external search or language model is used to fill evidence gaps.
+- Candidate evidence must be checked against the original source before academic use.
