@@ -1,0 +1,10 @@
+name: decompose-research-question
+description: Generate deterministic candidate subquestions from a supplied research question.
+input_schema:
+  type: object
+  required: [question]
+  properties:
+    question:
+      type: string
+output_schema:
+  type: array

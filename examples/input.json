@@ -1,0 +1,21 @@
+{
+  "question": "How does edge computing affect IoT latency?",
+  "min_overlap": 1,
+  "sources": [
+    {
+      "source_id": "PAPER-001",
+      "title": "Edge computing notes",
+      "text": "Edge computing moves processing closer to IoT devices. This can reduce network latency.",
+      "year": 2025,
+      "tags": [
+        "edge",
+        "iot"
+      ]
+    },
+    {
+      "source_id": "PAPER-002",
+      "title": "Cloud architecture notes",
+      "text": "Cloud services centralize compute resources and storage."
+    }
+  ]
+}

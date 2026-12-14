@@ -1,0 +1,16 @@
+name: map-candidate-evidence
+description: Extract candidate evidence sentences from supplied source notes and preserve source identifiers.
+input_schema:
+  type: object
+  required: [question, sources]
+  properties:
+    question:
+      type: string
+    sources:
+      type: array
+    min_overlap:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required: [research_question, subquestions, source_summary, candidate_evidence, review_note]

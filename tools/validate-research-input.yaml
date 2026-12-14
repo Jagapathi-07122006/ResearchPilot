@@ -1,0 +1,13 @@
+name: validate-research-input
+description: Validate a research question and user-provided source records.
+input_schema:
+  type: object
+  required: [question, sources]
+  properties:
+    question:
+      type: string
+    sources:
+      type: array
+output_schema:
+  type: object
+  required: [valid, errors]
