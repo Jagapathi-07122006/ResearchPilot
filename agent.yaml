@@ -1,2 +1,10 @@
 spec_version: "0.1.0"
 name: researchpilot
+version: "1.0.0"
+description: "A research planning agent that organizes user-provided sources, generates research subquestions, and maps candidate evidence with source traceability."
+tools:
+  - validate-research-input
+  - decompose-research-question
+  - map-candidate-evidence
+skills:
+  - traceable-research-planning
